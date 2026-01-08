@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON Data Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Data Structure Generator</h2>
+        <p>Click below to generate a sample JSON object.</p>
+        
+        <div class="output-box">
+            <pre id="json-output">{ "Click generate..." }</pre>
+        </div>
+
+        <button onclick="generateData()">Generate New Data</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+function generateData() {
+    // Generate a random 10-digit UID
+    const randomUID = Math.floor(Math.random() * 9000000000) + 1000000000;
+    
+    // Generate a random 8-character Password string
+    const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+    let randomPass = "";
+    for (let i = 0; i < 8; i++) {
+        randomPass += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    // Create the object structure
+    const data = {
+        "guest_account_info": {
+            "com.garena.msdk.guest_password": randomPass,
+            "com.garena.msdk.guest_uid": randomUID.toString()
+        }
+    };
+
+    // Display it as a formatted string
+    document.getElementById("json-output").textContent = JSON.stringify(data, null, 4);
+}
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #1e1e1e;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+}
+
+.output-box {
+    background-color: #000;
+    color: #00ff41; /* "Matrix" green */
+    padding: 15px;
+    text-align: left;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    border: 1px solid #333;
+}
+
+button {
+    background-color: #6200ee;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #3700b3;
+}
